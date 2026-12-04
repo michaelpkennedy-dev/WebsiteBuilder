@@ -1,0 +1,79 @@
+/* ---- Edit these to re-theme the whole site ---- */
+:root{
+  --bg:#f5f6f7;
+  --surface:#e9ecef;
+  --ink:#1a1f24;
+  --muted:#5b6670;
+  --line:#c9d0d6;
+  --accent:#1f56e0;
+  --max:46rem;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14181c;--surface:#1e242a;--ink:#e8ecef;--muted:#98a3ad;--line:#333c45;--accent:#6c9bff}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+  padding:.9rem clamp(1rem,4vw,2.5rem);background:var(--bg);border-bottom:1px solid var(--line)}
+.top .mark{font:700 1rem "Archivo",sans-serif;color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:1.4rem}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.top nav a:hover{color:var(--ink)}
+
+main,footer{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+.hero{border-top:0;padding:6rem 0 4rem}
+
+h1,h2,h3,h4{font-family:"Archivo",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2.6rem,9vw,4.6rem);font-weight:800;font-stretch:112%;letter-spacing:-.02em}
+h2{font-size:1.9rem;font-weight:700;margin-bottom:1.25rem}
+h3{font-size:1.3rem;font-weight:700;margin-bottom:.35rem}
+h4{font-size:1rem;font-weight:700;margin:1.75rem 0 .75rem}
+p{margin:0 0 1rem;max-width:62ch}
+
+/* Dimension line: the one signature element */
+.dim{display:flex;align-items:center;gap:1rem;margin:1.5rem 0 0;color:var(--muted);font-size:1rem}
+.dim::before,.dim::after{content:"";flex:1;height:9px;border:solid var(--accent);border-width:0 1px;
+  background:linear-gradient(var(--accent),var(--accent)) center/100% 1px no-repeat}
+.dim span{white-space:nowrap}
+@media (max-width:34rem){.dim span{white-space:normal;text-align:center}}
+
+/* Projects */
+.project{padding:2.25rem 0;border-top:1px solid var(--line)}
+.project:first-of-type{border-top:0;padding-top:.5rem}
+.tags{color:var(--muted);font-size:.9rem;margin-bottom:1.1rem}
+.status{font:500 .75rem "IBM Plex Sans",sans-serif;vertical-align:middle;margin-left:.5rem;padding:.2rem .55rem;
+  border:1px solid var(--accent);color:var(--accent);border-radius:99px}
+.note{color:var(--muted);border-left:2px solid var(--accent);padding-left:1rem}
+
+/* Images: if a file is missing, the img removes itself and the slot stays as a quiet placeholder */
+figure{margin:0 0 1.25rem}
+figure img{display:block;width:100%;height:auto}
+.hero-fig,.gallery figure{background:var(--surface);min-height:7rem;border-radius:4px;overflow:hidden}
+.hero-fig{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-fig img{aspect-ratio:16/9;object-fit:cover}
+figcaption{font-size:.85rem;color:var(--muted);padding:.5rem .75rem;background:var(--bg)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.gallery figure{margin:0}
+
+/* Results table */
+.results,.contact{margin:0}
+.results div,.contact div{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:500;text-align:right}
+.contact dd{text-align:left}
+.contact div{justify-content:flex-start}
+.contact dt{width:6.5rem;flex:none}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:2rem}
+.skills h3{font-size:1rem;margin-bottom:.6rem}
+.skills ul{list-style:none;margin:0;padding:0;color:var(--muted)}
+.skills li{padding:.15rem 0}
+
+footer{padding:2rem 1.25rem 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
